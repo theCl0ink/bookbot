@@ -29,3 +29,13 @@ def get_char_count(filepath):
             char_count[char] = 1
 
     return char_count
+
+def get_sorted_list(dict):
+    sorted_list = []
+
+    for key in dict:
+        sorted_list.append({ "char": key, "num": dict[key] })
+
+    sorted_list = sorted(sorted_list, key=lambda char: char["num"], reverse=True)
+
+    return sorted_list
