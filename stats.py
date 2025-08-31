@@ -3,7 +3,7 @@ def get_book_text(filepath):
         file_content = f.read()
     return file_content
 
-def count_words(filepath):
+def get_word_count(filepath):
     content = get_book_text(filepath)
     line_list = content.split("\n")
     word_list = []
@@ -16,3 +16,16 @@ def count_words(filepath):
 
     word_count = len(word_list)
     return word_count
+
+def get_char_count(filepath):
+    content = get_book_text(filepath)
+    content = content.lower()
+    char_count = {}
+
+    for char in content:
+        if char in char_count:
+            char_count[char] += 1
+        else:
+            char_count[char] = 1
+
+    return char_count
